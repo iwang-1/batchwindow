@@ -1,5 +1,8 @@
 # BatchWindow
 
+[![CI](https://github.com/iwang-1/batchwindow/actions/workflows/verify.yml/badge.svg)](https://github.com/iwang-1/batchwindow/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![dependencies: standard library only](https://img.shields.io/badge/dependencies-stdlib_only-brightgreen)](#)
 
 A trace-driven simulator for deadline-aware inference batching. Packing more requests into each batch saves launch overhead. A single long input can undo that saving because every input in the batch gets padded to its length. BatchWindow compares three online scheduling policies on the same arrival stream and includes an exact offline reference for small traces.
