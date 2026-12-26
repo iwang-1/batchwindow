@@ -24,7 +24,7 @@ python3 oracle.py examples/oracle-burst.csv
 python3 -m unittest discover -v
 ```
 
-Supply a CSV with columns `id,arrival,tokens,deadline`. Arrival and absolute deadline use integer ticks. Set capacity, padded-token budget, maximum batching wait and launch overhead with `--capacity`, `--budget`, `--wait` and `--setup`. Detailed output gives dispatch and finish ticks, batch membership, missed deadlines and wasted padding per batch.
+Supply a CSV with columns `id,arrival,tokens,deadline`. Arrival and absolute deadline use integer ticks. Set capacity, padded-token budget, maximum batching wait and launch overhead with `--capacity`, `--budget`, `--wait` and `--setup` (defaults 4, 256, 15, 12). `--policy` takes `single`, `fifo`, `deadline` or `all` (default). Detailed output gives dispatch and finish ticks, batch membership, missed deadlines and wasted padding per batch.
 
 ## Recorded synthetic experiment
 
@@ -48,7 +48,7 @@ The regression suite checks resource limits, causality, completion and accountin
 
 ## How far are the online policies from optimal?
 
-Run `python3 sweep.py` to compare all three policies against the exact miss count on 48 eight-request traces, across bursty arrivals, uniform lengths and mixed lengths. Under bursty arrivals FIFO missed a median of six more deadlines than the optimum, while the deadline-aware scheduler missed three more. Under uniform lengths their median gaps were both two, and the deadline policy's worst gap was five versus three for FIFO. With these inputs, optimizing the dispatch decision for the earliest deadline can still leave other requests waiting. [Full results and denominators](examples/oracle-sweep.json)
+Run `python3 sweep.py` to compare all three policies against the exact miss count on 48 eight-request traces, across bursty arrivals, uniform lengths and mixed lengths. Under bursty arrivals FIFO missed a median of six more deadlines than the optimum, while the deadline-aware scheduler missed three more. Under uniform lengths their median gaps were both two, and the deadline policy's worst gap was five versus three for FIFO. With these inputs, optimizing the dispatch decision for the earliest deadline can still leave other requests waiting. Use `--seeds` to change the number of traces per workload (default 16). CI runs the tests and checks that `results.json` and `oracle-sweep.json` still match the code's output. [Full results and denominators](examples/oracle-sweep.json)
 
 ### Inspect a schedule that attains the lower bound
 
